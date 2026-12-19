@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Survive The Frost</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <canvas id="world" tabindex="0" aria-label="3D winter world"></canvas>
+    <canvas id="snow"></canvas>
+    <div id="labels"></div>
+
+    <canvas class="hidden" id="storyCaptions"></canvas>
+
+    <div id="hud" class="hidden">
+
+        <header>
+
+            <div class="brand">
+                <div class="logo">❄</div>
+
+                <div>
+                    <b>Survive The Frost</b>
+                    <small>THE LAST SHELTER</small>
+                </div>
+            </div>
+
+            <div class="weather">
+                <b>DAY 01</b>
+                <span> · </span>
+                <span id="weather">−24°C / Whiteout Risk</span>
+            </div>
+
+            <button id="pause" class="subtle">Ⅱ Pause</button>
+
+        </header>
+
+        <section class="objective panel">
+
+            <div class="eyebrow" id="stage">CHAPTER 01 / 05</div>
+
+            <h2 id="goal">Gather firewood</h2>
+
+            <p id="detail"></p>
+
+            <div class="track">
+                <div id="questFill"></div>
+            </div>
+
+            <div id="questCount" class="small"></div>
+
+        </section>
+
+        <section class="requirements panel">
+
+            <div class="eyebrow">REPAIR / BUILD NEEDS</div>
+
+            <div id="needTitle" class="need-title">
+                Current objective requirements
+            </div>
+
+            <div id="needList" class="need-list"></div>
+
+        </section>
+
+        <section class="vitals panel">
+
+            <div class="eyebrow">SURVIVOR STATUS</div>
+
+            <div class="stat">
+                <span>Frost</span>
+                <b id="warmText">100%</b>
+            </div>
+
+            <div class="track frost">
+                <div id="warmFill"></div>
+            </div>
+
+            <div class="stat">
+                <span>Health</span>
+                <b id="healthText">100%</b>
+            </div>
+
+            <div class="track health">
+                <div id="healthFill"></div>
+            </div>
+
+            <small id="tempHint">Stay close to fire or shelter.</small>
+
+        </section>
+
+        <section class="map panel">
+
+            <div class="eyebrow">CAMP / NORTH</div>
+
+            <canvas id="minimap" width="180" height="150"></canvas>
+
+            <div class="small">▲ You &nbsp; ◆ Objective</div>
+
+        </section>
+
+        <div id="notice" class="hidden"></div>
+
+        <div id="prompt" class="hidden"></div>
+
+        <button id="workButton" type="button" aria-label="Interact with nearby object">
+            <kbd>E</kbd> Interact
+        </button>
+
+        <div class="inventory panel">
+
+            <div class="slot">
+
+                <span class="item wood">🪵</span>
+
+                <div>
+                    <small>WOOD</small>
+                    <b id="wood">0</b>
+                </div>
+
+            </div>
+
+            <div class="slot">
+
+                <span class="item stone">🪨</span>
+
+                <div>
+                    <small>STONE</small>
+                    <b id="stone">0</b>
+                </div>
+
+            </div>
+
+            <div class="slot">
+
+                <span class="item metal">🔩</span>
+
+                <div>
+                    <small>SCRAP</small>
+                    <b id="metal">0</b>
+                </div>
+
+            </div>
+
+            <div class="slot">
+
+                <span class="item fuel">🛢</span>
+
+                <div>
+                    <small>FUEL</small>
+                    <b id="fuel">0</b>
+                </div>
+
+            </div>
+
+        </div>
+
+        <footer>
+            <span>WASD Move</span>
+            <span>E Interact</span>
+            <span>Drag Mouse Orbit</span>
+            <span>Scroll Zoom</span>
+            <span>Space Jump</span>
+            <span>Esc Pause</span>
+        </footer>
+
+    </div>
+
+    <div id="overlay" class="overlay">
+
+        <div class="menu">
+
+            <div class="eyebrow">A WINTER SURVIVAL ADVENTURE</div>
+
+            <h1>Survive<span>The Frost</span></h1>
+
+            <h3>THE LAST SHELTER</h3>
+
+            <div class="rule"></div>
+
+            <p id="menuText">
+                Gather resources, light a fire, repair the shelter and generator, then use the radio to call for rescue before the storm freezes you.
+            </p>
+
+            <div id="introSequence" class="sequence-wrap">
+
+                <div class="sequence-title">MISSION SEQUENCE</div>
+
+                <div class="sequence-grid">
+
+                    <div class="step-card">
+
+                        <div class="thumb">🌲🪓</div>
+
+                        <div class="step-no">01</div>
+
+                        <b>Collect Wood</b>
+
+                        <p>Find pine trees and collect at least 4 wood.</p>
+
+                    </div>
+
+                    <div class="step-card">
+
+                        <div class="thumb">🔥🪨</div>
+
+                        <div class="step-no">02</div>
+
+                        <b>Light the Fire</b>
+
+                        <p>Collect 3 stone and light the campfire to survive the cold.</p>
+
+                    </div>
+
+                    <div class="step-card">
+
+                        <div class="thumb">🏚️🔩</div>
+
+                        <div class="step-no">03</div>
+
+                        <b>Repair Shelter</b>
+
+                        <p>Bring 6 wood and 4 scrap to rebuild the ranger cabin.</p>
+
+                    </div>
+
+                    <div class="step-card">
+
+                        <div class="thumb">⚙️🛢️</div>
+
+                        <div class="step-no">04</div>
+
+                        <b>Fix Generator</b>
+
+                        <p>Collect 2 fuel and 2 scrap, then restore power.</p>
+
+                    </div>
+
+                    <div class="step-card">
+
+                        <div class="thumb">📻🚨</div>
+
+                        <div class="step-no">05</div>
+
+                        <b>Send Rescue Signal</b>
+
+                        <p>Go inside and use the radio after the generator is fixed.</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <button id="start">BEGIN SURVIVAL <span>→</span></button>
+
+            <button class="subtle" type="button" id="story">
+                WATCH STORY
+            </button>
+
+            <p class="small" id="menuMeta">
+                3D · Keyboard &amp; Mouse · Offline · Press E once near an object
+            </p>
+
+            <div id="error"></div>
+
+        </div>
+
+    </div>
+
+    <script src="engine.js"></script>
+    <script src="story.js"></script>
+    <script src="game.js"></script>
+
+</body>
+
+</html>
