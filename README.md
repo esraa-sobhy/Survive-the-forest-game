@@ -1,4 +1,4 @@
-# Frostbound - The Last Shelter
+# Survive the frost - The Last Shelter
 
 Offline WebGL edition with height-based jumping and a frozen lake hazard.
 
